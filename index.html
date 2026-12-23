@@ -83,6 +83,7 @@ h2{font-size:clamp(4rem,8.5vw,7.5rem)}
 .products p{color:var(--mist);max-width:32rem}
 .products .btn{justify-content:center}
 .status{display:inline-flex;justify-content:center;align-items:center;justify-self:stretch;min-height:3.25rem;padding:.7rem 1.5rem;border:2px dashed #777;border-radius:999px;font-weight:600;font-size:1rem;color:var(--mist)}
+.status.live{border-style:solid;border-color:var(--white);color:var(--white)}
 .contact{background:var(--white);padding-block:clamp(5rem,10vw,8rem) 2rem}
 .contact h2{max-width:14ch}
 .mail{display:inline-block;margin-top:2rem;font:800 clamp(2rem,7.6vw,6.25rem)/1 var(--display);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em;overflow-wrap:anywhere}
@@ -171,18 +172,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
     <h2 id="pr">What's plugged in</h2>
     <ul class="products">
       <li>
-        <h3>BandRoadie</h3>
-        <p>Gigs, rehearsals, setlists and calendars for your band. Free on iPhone, Android and the web.</p>
-        <a class="btn btn-solid" href="https://bandroadie.com">Visit BandRoadie</a>
+        <h3>For band night</h3>
+        <p>Gigs, rehearsals and setlists in one place, so less time goes to the group text.</p>
+        <span class="status live">Out now</span>
       </li>
       <li>
-        <h3>FanRoadie</h3>
-        <p>The companion web app that keeps your fans connected to your band.</p>
-        <a class="btn btn-solid" href="https://fanroadie.com">Visit FanRoadie</a>
+        <h3>For the fans</h3>
+        <p>Keeps a band's audience in the loop and part of the show.</p>
+        <span class="status live">Out now</span>
       </li>
       <li>
-        <h3>Lunch Roulette</h3>
-        <p>Shuffles coworkers into lunch tables of three, so the weekly break comes with new company.</p>
+        <h3>For lunch break</h3>
+        <p>Mixes up who you eat with, so the break comes with new company.</p>
         <span class="status">In the works</span>
       </li>
     </ul>
@@ -195,7 +196,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
     <a class="mail" href="mailto:hello@livewirelabs.app">hello@livewirelabs.app</a>
     <footer>
       <span>© 2026 LiveWire Labs LLC</span>
-      <span>BandRoadie™ and FanRoadie are products of LiveWire Labs.</span>
     </footer>
   </div>
 </section>
