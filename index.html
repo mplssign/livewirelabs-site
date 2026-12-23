@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiveWire Labs: apps built with you in mind</title>
-<meta name="description" content="LiveWire Labs is an independent software company in Illinois that designs, builds and publishes apps for musicians.">
+<title>LiveWire Labs: lifestyle apps made simple</title>
+<meta name="description" content="LiveWire Labs is an independent software company in Illinois that designs, builds and publishes lifestyle apps.">
 <link rel="canonical" href="https://livewirelabs.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://livewirelabs.app/">
 <meta property="og:title" content="LiveWire Labs">
-<meta property="og:description" content="Apps built with you in mind.">
+<meta property="og:description" content="Lifestyle apps made simple.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M3 20c5 0 5-12 9-12s1 16 6 16 4-14 11-14' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -51,10 +51,14 @@ h1 span{display:block;white-space:nowrap}
 .cable svg{position:absolute;right:0;bottom:-2px;height:100%;width:auto;max-width:100%;z-index:2;overflow:visible}
 .cord{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.5s cubic-bezier(.6,0,.25,1) both}
 .plug{animation:seat .45s 1.35s cubic-bezier(.3,1.5,.5,1) both}
-.spark{opacity:1;animation:on .3s 1.75s both}
+.phone{transform-box:fill-box;transform-origin:50% 0;animation:pulse 1.3s 1.8s ease-in-out infinite}
+.ring{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:ring 1.3s 1.8s ease-out infinite}
+.bolt{transform:translateY(var(--m)) scale(1.3);animation:zap 1.3s ease-out infinite both}
+@keyframes pulse{0%,60%,100%{transform:none}20%{transform:scale(1.07)}40%{transform:scale(1.01)}}
+@keyframes ring{0%{opacity:.8;transform:none}75%,100%{opacity:0;transform:scale(1.35,1.2)}}
+@keyframes zap{0%{opacity:0;transform:translateY(var(--a)) scale(.6)}20%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(var(--b)) scale(1.7)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes seat{from{opacity:0;transform:translateY(-44px)}to{opacity:1;transform:none}}
-@keyframes on{from{opacity:0}to{opacity:1}}
 
 .band{background:var(--white);overflow-x:clip;padding-block:clamp(5rem,10vw,8.5rem)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(3rem,7vw,7rem);align-items:center}
@@ -74,10 +78,11 @@ h2{font-size:clamp(4rem,8.5vw,7.5rem)}
 .fans{background:var(--black);color:var(--white);padding-block:clamp(4rem,7vw,6rem)}
 .fans h2{font-size:clamp(3rem,5.5vw,4.75rem);margin-bottom:2.5rem}
 .products{list-style:none}
-.products li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 13rem;gap:1rem 2.5rem;align-items:center;padding-block:2rem;border-top:2px solid #444}
+.products li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) 13rem;gap:1rem 2.5rem;align-items:center;padding-block:2rem;border-top:2px solid #444}
 .products h3{color:var(--white);font-size:clamp(2.5rem,4vw,3.5rem)}
 .products p{color:var(--mist);max-width:32rem}
 .products .btn{justify-content:center}
+.status{display:inline-flex;justify-content:center;align-items:center;justify-self:stretch;min-height:3.25rem;padding:.7rem 1.5rem;border:2px dashed #777;border-radius:999px;font-weight:600;font-size:1rem;color:var(--mist)}
 .contact{background:var(--white);padding-block:clamp(5rem,10vw,8rem) 2rem}
 .contact h2{max-width:14ch}
 .mail{display:inline-block;margin-top:2rem;font:800 clamp(2rem,7.6vw,6.25rem)/1 var(--display);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em;overflow-wrap:anywhere}
@@ -86,11 +91,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 
 @media (max-width:860px){
   .products li{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .status{justify-self:start}
   .hero-grid,.split{grid-template-columns:minmax(0,1fr)}
   .hero-grid{gap:0}
   .hero-copy{padding-block:2rem 0}
-  .cable{min-height:0;height:23rem;margin-top:-1rem}
-  .cable svg{height:100%;right:4%}
+  .cable{min-height:0;height:30rem;margin-top:-1rem}
+  .cable svg{height:100%;right:50%;transform:translateX(50%)}
   }
 @media (max-width:540px){
   header{flex-direction:column;align-items:flex-start;gap:.5rem}
@@ -98,7 +104,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cord,.plug,.spark{animation:none}
+  .cord,.plug,.phone,.ring,.bolt{animation:none}
 }
 </style>
 </head>
@@ -109,33 +115,35 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c5 0 5-12 9-12s1 16 6 16 4-14 11-14" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>
       LiveWire Labs
     </a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#products">Products</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#products">Apps</a><a href="#contact">Contact</a></nav>
   </header>
   <main class="wrap hero-grid">
     <div class="hero-copy">
-      <h1><span>Apps built </span><span>with you </span><span>in mind.</span></h1>
-      <p class="lede">LiveWire Labs is an independent software company in Illinois. We begin with how musicians really work together, then build only as much app as that needs.</p>
+      <h1><span>Lifestyle </span><span>apps made </span><span>simple.</span></h1>
+      <p class="lede">LiveWire Labs is a small development boutique in Illinois. We build for band night, lunch break and the plans you keep putting off.</p>
       <div class="actions">
         <a class="btn btn-solid" href="#about">About the company</a>
         <a class="btn" href="mailto:hello@livewirelabs.app">Email us</a>
       </div>
     </div>
-    <div class="cable" aria-hidden="true"><svg viewBox="80 0 360 755" preserveAspectRatio="xMaxYMax meet">
-<path class="cord" pathLength="1" d="M 1100 40 C 620 10, 220 10, 250.0 170.0 L 256.8 171.0 L 263.5 172.2 L 270.2 173.7 L 276.7 175.5 L 283.0 177.5 L 289.0 179.7 L 294.7 182.2 L 300.1 184.8 L 305.2 187.7 L 309.8 190.8 L 313.9 194.0 L 317.5 197.3 L 320.7 200.8 L 323.3 204.4 L 325.3 208.1 L 326.8 211.9 L 327.7 215.7 L 328.0 219.5 L 327.7 223.3 L 326.8 227.1 L 325.3 230.9 L 323.3 234.6 L 320.7 238.2 L 317.5 241.7 L 313.9 245.0 L 309.8 248.2 L 305.2 251.3 L 300.1 254.2 L 294.7 256.8 L 289.0 259.3 L 283.0 261.5 L 276.7 263.5 L 270.2 265.3 L 263.5 266.8 L 256.8 268.0 L 250.0 269.0 L 243.2 269.7 L 236.5 270.2 L 229.8 270.4 L 223.3 270.4 L 217.0 270.1 L 211.0 269.6 L 205.3 268.9 L 199.9 267.9 L 194.8 266.8 L 190.2 265.5 L 186.1 264.0 L 182.5 262.3 L 179.3 260.6 L 176.7 258.7 L 174.7 256.7 L 173.2 254.7 L 172.3 252.6 L 172.0 250.5 L 172.3 248.4 L 173.2 246.3 L 174.7 244.3 L 176.7 242.3 L 179.3 240.4 L 182.5 238.7 L 186.1 237.0 L 190.2 235.5 L 194.8 234.2 L 199.9 233.1 L 205.3 232.1 L 211.0 231.4 L 217.0 230.9 L 223.3 230.6 L 229.8 230.6 L 236.5 230.8 L 243.2 231.3 L 250.0 232.0 L 256.8 233.0 L 263.5 234.2 L 270.2 235.7 L 276.7 237.5 L 283.0 239.5 L 289.0 241.7 L 294.7 244.2 L 300.1 246.8 L 305.2 249.7 L 309.8 252.8 L 313.9 256.0 L 317.5 259.3 L 320.7 262.8 L 323.3 266.4 L 325.3 270.1 L 326.8 273.9 L 327.7 277.7 L 328.0 281.5 L 327.7 285.3 L 326.8 289.1 L 325.3 292.9 L 323.3 296.6 L 320.7 300.2 L 317.5 303.7 L 313.9 307.0 L 309.8 310.2 L 305.2 313.3 L 300.1 316.2 L 294.7 318.8 L 289.0 321.3 L 283.0 323.5 L 276.7 325.5 L 270.2 327.3 L 263.5 328.8 L 256.8 330.0 L 250.0 331.0 L 243.2 331.7 L 236.5 332.2 L 229.8 332.4 L 223.3 332.4 L 217.0 332.1 L 211.0 331.6 L 205.3 330.9 L 199.9 329.9 L 194.8 328.8 L 190.2 327.5 L 186.1 326.0 L 182.5 324.3 L 179.3 322.6 L 176.7 320.7 L 174.7 318.7 L 173.2 316.7 L 172.3 314.6 L 172.0 312.5 L 172.3 310.4 L 173.2 308.3 L 174.7 306.3 L 176.7 304.3 L 179.3 302.4 L 182.5 300.7 L 186.1 299.0 L 190.2 297.5 L 194.8 296.2 L 199.9 295.1 L 205.3 294.1 L 211.0 293.4 L 217.0 292.9 L 223.3 292.6 L 229.8 292.6 L 236.5 292.8 L 243.2 293.3 L 250.0 294.0 L 256.8 295.0 L 263.5 296.2 L 270.2 297.7 L 276.7 299.5 L 283.0 301.5 L 289.0 303.7 L 294.7 306.2 L 300.1 308.8 L 305.2 311.7 L 309.8 314.8 L 313.9 318.0 L 317.5 321.3 L 320.7 324.8 L 323.3 328.4 L 325.3 332.1 L 326.8 335.9 L 327.7 339.7 L 328.0 343.5 L 327.7 347.3 L 326.8 351.1 L 325.3 354.9 L 323.3 358.6 L 320.7 362.2 L 317.5 365.7 L 313.9 369.0 L 309.8 372.2 L 305.2 375.3 L 300.1 378.2 L 294.7 380.8 L 289.0 383.3 L 283.0 385.5 L 276.7 387.5 L 270.2 389.3 L 263.5 390.8 L 256.8 392.0 L 250.0 393.0 L 243.2 393.7 L 236.5 394.2 L 229.8 394.4 L 223.3 394.4 L 217.0 394.1 L 211.0 393.6 L 205.3 392.9 L 199.9 391.9 L 194.8 390.8 L 190.2 389.5 L 186.1 388.0 L 182.5 386.3 L 179.3 384.6 L 176.7 382.7 L 174.7 380.7 L 173.2 378.7 L 172.3 376.6 L 172.0 374.5 L 172.3 372.4 L 173.2 370.3 L 174.7 368.3 L 176.7 366.3 L 179.3 364.4 L 182.5 362.7 L 186.1 361.0 L 190.2 359.5 L 194.8 358.2 L 199.9 357.1 L 205.3 356.1 L 211.0 355.4 L 217.0 354.9 L 223.3 354.6 L 229.8 354.6 L 236.5 354.8 L 243.2 355.3 L 250.0 356.0 L 256.8 357.0 L 263.5 358.2 L 270.2 359.7 L 276.7 361.5 L 283.0 363.5 L 289.0 365.7 L 294.7 368.2 L 300.1 370.8 L 305.2 373.7 L 309.8 376.8 L 313.9 380.0 L 317.5 383.3 L 320.7 386.8 L 323.3 390.4 L 325.3 394.1 L 326.8 397.9 L 327.7 401.7 L 328.0 405.5 L 327.7 409.3 L 326.8 413.1 L 325.3 416.9 L 323.3 420.6 L 320.7 424.2 L 317.5 427.7 L 313.9 431.0 L 309.8 434.2 L 305.2 437.3 L 300.1 440.2 L 294.7 442.8 L 289.0 445.3 L 283.0 447.5 L 276.7 449.5 L 270.2 451.3 L 263.5 452.8 L 256.8 454.0 L 250.0 455.0 L 243.2 455.7 L 236.5 456.2 L 229.8 456.4 L 223.3 456.4 L 217.0 456.1 L 211.0 455.6 L 205.3 454.9 L 199.9 453.9 L 194.8 452.8 L 190.2 451.5 L 186.1 450.0 L 182.5 448.3 L 179.3 446.6 L 176.7 444.7 L 174.7 442.7 L 173.2 440.7 L 172.3 438.6 L 172.0 436.5 L 172.3 434.4 L 173.2 432.3 L 174.7 430.3 L 176.7 428.3 L 179.3 426.4 L 182.5 424.7 L 186.1 423.0 L 190.2 421.5 L 194.8 420.2 L 199.9 419.1 L 205.3 418.1 L 211.0 417.4 L 217.0 416.9 L 223.3 416.6 L 229.8 416.6 L 236.5 416.8 L 243.2 417.3 L 250.0 418.0 L 256.8 419.0 L 263.5 420.2 L 270.2 421.7 L 276.7 423.5 L 283.0 425.5 L 289.0 427.7 L 294.7 430.2 L 300.1 432.8 L 305.2 435.7 L 309.8 438.8 L 313.9 442.0 L 317.5 445.3 L 320.7 448.8 L 323.3 452.4 L 325.3 456.1 L 326.8 459.9 L 327.7 463.7 L 328.0 467.5 L 327.7 471.3 L 326.8 475.1 L 325.3 478.9 L 323.3 482.6 L 320.7 486.2 L 317.5 489.7 L 313.9 493.0 L 309.8 496.2 L 305.2 499.3 L 300.1 502.2 L 294.7 504.8 L 289.0 507.3 L 283.0 509.5 L 276.7 511.5 L 270.2 513.3 L 263.5 514.8 L 256.8 516.0 L 250.0 517.0 L 243.2 517.7 L 236.5 518.2 L 229.8 518.4 L 223.3 518.4 L 217.0 518.1 L 211.0 517.6 L 205.3 516.9 L 199.9 515.9 L 194.8 514.8 L 190.2 513.5 L 186.1 512.0 L 182.5 510.3 L 179.3 508.6 L 176.7 506.7 L 174.7 504.7 L 173.2 502.7 L 172.3 500.6 L 172.0 498.5 L 172.3 496.4 L 173.2 494.3 L 174.7 492.3 L 176.7 490.3 L 179.3 488.4 L 182.5 486.7 L 186.1 485.0 L 190.2 483.5 L 194.8 482.2 L 199.9 481.1 L 205.3 480.1 L 211.0 479.4 L 217.0 478.9 L 223.3 478.6 L 229.8 478.6 L 236.5 478.8 L 243.2 479.3 L 250.0 480.0 C 320.2 482.0, 250 505.0, 250 555.0" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(250 555)"><g class="plug">
-<rect x="-13" y="-8" width="26" height="30" rx="8" fill="#fff"/>
-<path d="M-18 16h36l6 24h-48z" fill="#fff"/>
-<rect x="-30" y="38" width="60" height="78" rx="9" fill="#fff"/>
-<path d="M-18 52v50M-6 52v50M6 52v50M18 52v50" stroke="#000" stroke-width="3" stroke-linecap="round"/>
-<rect x="-21" y="116" width="42" height="14" fill="#bbb"/>
-<rect x="-12" y="130" width="24" height="40" fill="#fff"/>
-<rect x="3" y="130" width="9" height="40" fill="#999"/>
+    <div class="cable" aria-hidden="true"><svg viewBox="70 0 360 809" preserveAspectRatio="xMaxYMax meet">
+<path class="cord" pathLength="1" d="M 1100 40 C 620 10, 220 10, 250.0 170.0 L 256.8 171.0 L 263.5 172.2 L 270.2 173.7 L 276.7 175.4 L 283.0 177.4 L 289.0 179.6 L 294.7 182.0 L 300.1 184.6 L 305.2 187.5 L 309.8 190.5 L 313.9 193.7 L 317.5 197.0 L 320.7 200.5 L 323.3 204.0 L 325.3 207.7 L 326.8 211.4 L 327.7 215.2 L 328.0 219.0 L 327.7 222.8 L 326.8 226.6 L 325.3 230.3 L 323.3 234.0 L 320.7 237.5 L 317.5 241.0 L 313.9 244.3 L 309.8 247.5 L 305.2 250.5 L 300.1 253.4 L 294.7 256.0 L 289.0 258.4 L 283.0 260.6 L 276.7 262.6 L 270.2 264.3 L 263.5 265.8 L 256.8 267.0 L 250.0 268.0 L 243.2 268.7 L 236.5 269.2 L 229.8 269.3 L 223.3 269.3 L 217.0 269.0 L 211.0 268.4 L 205.3 267.7 L 199.9 266.7 L 194.8 265.5 L 190.2 264.2 L 186.1 262.7 L 182.5 261.0 L 179.3 259.2 L 176.7 257.3 L 174.7 255.3 L 173.2 253.2 L 172.3 251.1 L 172.0 249.0 L 172.3 246.9 L 173.2 244.8 L 174.7 242.7 L 176.7 240.7 L 179.3 238.8 L 182.5 237.0 L 186.1 235.3 L 190.2 233.8 L 194.8 232.5 L 199.9 231.3 L 205.3 230.3 L 211.0 229.6 L 217.0 229.0 L 223.3 228.7 L 229.8 228.7 L 236.5 228.8 L 243.2 229.3 L 250.0 230.0 L 256.8 231.0 L 263.5 232.2 L 270.2 233.7 L 276.7 235.4 L 283.0 237.4 L 289.0 239.6 L 294.7 242.0 L 300.1 244.6 L 305.2 247.5 L 309.8 250.5 L 313.9 253.7 L 317.5 257.0 L 320.7 260.5 L 323.3 264.0 L 325.3 267.7 L 326.8 271.4 L 327.7 275.2 L 328.0 279.0 L 327.7 282.8 L 326.8 286.6 L 325.3 290.3 L 323.3 294.0 L 320.7 297.5 L 317.5 301.0 L 313.9 304.3 L 309.8 307.5 L 305.2 310.5 L 300.1 313.4 L 294.7 316.0 L 289.0 318.4 L 283.0 320.6 L 276.7 322.6 L 270.2 324.3 L 263.5 325.8 L 256.8 327.0 L 250.0 328.0 L 243.2 328.7 L 236.5 329.2 L 229.8 329.3 L 223.3 329.3 L 217.0 329.0 L 211.0 328.4 L 205.3 327.7 L 199.9 326.7 L 194.8 325.5 L 190.2 324.2 L 186.1 322.7 L 182.5 321.0 L 179.3 319.2 L 176.7 317.3 L 174.7 315.3 L 173.2 313.2 L 172.3 311.1 L 172.0 309.0 L 172.3 306.9 L 173.2 304.8 L 174.7 302.7 L 176.7 300.7 L 179.3 298.8 L 182.5 297.0 L 186.1 295.3 L 190.2 293.8 L 194.8 292.5 L 199.9 291.3 L 205.3 290.3 L 211.0 289.6 L 217.0 289.0 L 223.3 288.7 L 229.8 288.7 L 236.5 288.8 L 243.2 289.3 L 250.0 290.0 L 256.8 291.0 L 263.5 292.2 L 270.2 293.7 L 276.7 295.4 L 283.0 297.4 L 289.0 299.6 L 294.7 302.0 L 300.1 304.6 L 305.2 307.5 L 309.8 310.5 L 313.9 313.7 L 317.5 317.0 L 320.7 320.5 L 323.3 324.0 L 325.3 327.7 L 326.8 331.4 L 327.7 335.2 L 328.0 339.0 L 327.7 342.8 L 326.8 346.6 L 325.3 350.3 L 323.3 354.0 L 320.7 357.5 L 317.5 361.0 L 313.9 364.3 L 309.8 367.5 L 305.2 370.5 L 300.1 373.4 L 294.7 376.0 L 289.0 378.4 L 283.0 380.6 L 276.7 382.6 L 270.2 384.3 L 263.5 385.8 L 256.8 387.0 L 250.0 388.0 L 243.2 388.7 L 236.5 389.2 L 229.8 389.3 L 223.3 389.3 L 217.0 389.0 L 211.0 388.4 L 205.3 387.7 L 199.9 386.7 L 194.8 385.5 L 190.2 384.2 L 186.1 382.7 L 182.5 381.0 L 179.3 379.2 L 176.7 377.3 L 174.7 375.3 L 173.2 373.2 L 172.3 371.1 L 172.0 369.0 L 172.3 366.9 L 173.2 364.8 L 174.7 362.7 L 176.7 360.7 L 179.3 358.8 L 182.5 357.0 L 186.1 355.3 L 190.2 353.8 L 194.8 352.5 L 199.9 351.3 L 205.3 350.3 L 211.0 349.6 L 217.0 349.0 L 223.3 348.7 L 229.8 348.7 L 236.5 348.8 L 243.2 349.3 L 250.0 350.0 C 320.2 352.0, 250 375.0, 250 425.0" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(250 653)"><g transform="rotate(42)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-141px;--m:-173px;--b:-205px;animation-delay:1.80s"/></g><g transform="rotate(66)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-109px;--m:-141px;--b:-173px;animation-delay:2.19s"/></g><g transform="rotate(90)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-102px;--m:-134px;--b:-166px;animation-delay:2.58s"/></g><g transform="rotate(114)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-109px;--m:-141px;--b:-173px;animation-delay:2.97s"/></g><g transform="rotate(134)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-132px;--m:-164px;--b:-196px;animation-delay:2.06s"/></g><g transform="rotate(226)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-132px;--m:-164px;--b:-196px;animation-delay:2.45s"/></g><g transform="rotate(246)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-109px;--m:-141px;--b:-173px;animation-delay:2.84s"/></g><g transform="rotate(270)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-102px;--m:-134px;--b:-166px;animation-delay:1.93s"/></g><g transform="rotate(294)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-109px;--m:-141px;--b:-173px;animation-delay:2.32s"/></g><g transform="rotate(318)"><path class="bolt" d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff" style="--a:-141px;--m:-173px;--b:-205px;animation-delay:2.71s"/></g></g>
+<g transform="translate(250 521)">
+<rect class="ring" x="-78" y="0" width="156" height="264" rx="30" fill="none" stroke="#fff" stroke-width="5"/>
+<g class="phone">
+<rect x="-78" y="0" width="156" height="264" rx="30" fill="#fff"/>
+<rect x="-69" y="22" width="138" height="233" rx="21" fill="#000"/>
+<rect x="-20" y="0" width="13" height="16" rx="3" fill="#000"/><rect x="7" y="0" width="13" height="16" rx="3" fill="#000"/>
+<rect x="-24" y="240" width="48" height="6" rx="3" fill="#fff"/>
+<g transform="translate(0 138) scale(2.7)"><path d="M5-24L-13 4H-2L-5 24L13-5H2Z" fill="#fff"/></g>
 </g></g>
-<g transform="translate(250 725)">
-<path class="spark" d="M-52-22l-26-12M-58 0h-30M52-22l26-12M58 0h30" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-<path d="M-44 30v-18a12 12 0 0 1 12-12h64a12 12 0 0 1 12 12v18z" fill="#fff"/>
-<rect x="-18" y="-6" width="36" height="8" rx="3" fill="#999"/>
-</g>
+<g transform="translate(250 425)"><g class="plug">
+<rect x="-12" y="-8" width="24" height="30" rx="8" fill="#fff"/>
+<path d="M-30 18h60a8 8 0 0 1 8 8v34a18 18 0 0 1-18 18h-40a18 18 0 0 1-18-18V26a8 8 0 0 1 8-8z" fill="#fff"/>
+<path d="M-16 34v28M0 34v28M16 34v28" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<rect x="-18" y="76" width="9" height="32" fill="#bbb"/><rect x="9" y="76" width="9" height="32" fill="#bbb"/>
+</g></g>
 </svg></div>
   </main>
 </div>
@@ -143,14 +151,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 <section class="band" id="about" aria-labelledby="ab">
   <div class="wrap split">
     <div>
-      <h2 id="ab">The songs are yours. We help with the rest.</h2>
-      <p class="body">LiveWire Labs designs, builds and publishes software for musicians.</p>
-      <p class="body">Playing a show takes more than knowing the songs. Someone has to book the room, settle the set, get everyone there and tell people about it. That's the work we build for.</p>
+      <h2 id="ab">Small shop. Everyday ideas.</h2>
+      <p class="body">LiveWire Labs designs, builds and publishes lifestyle apps.</p>
+      <p class="body">Our ideas start away from the screen: a band hunting for a free night, coworkers who always eat with the same two people, a family that needs to know what you wanted.</p>
     </div>
     <div class="setlist">
       <ul>
         <li><h3>You first</h3><p>Every product starts with the people using it. Screens come second.</p></li>
-        <li><h3>Kept simple</h3><p>You came to play, not to learn software.</p></li>
+        <li><h3>Kept simple</h3><p>Life is busy enough without a manual.</p></li>
         <li><h3>Your data is yours</h3><p>We never sell it.</p></li>
         <li><h3>A direct line</h3><p>Your email reaches the people building the apps.</p></li>
       </ul>
@@ -160,7 +168,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 
 <section class="fans" id="products" aria-labelledby="pr">
   <div class="wrap">
-    <h2 id="pr">What we make</h2>
+    <h2 id="pr">What's plugged in</h2>
     <ul class="products">
       <li>
         <h3>BandRoadie</h3>
@@ -172,13 +180,28 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
         <p>The companion web app that keeps your fans connected to your band.</p>
         <a class="btn btn-solid" href="https://fanroadie.com">Visit FanRoadie</a>
       </li>
+      <li>
+        <h3>Lunch Roulette</h3>
+        <p>Shuffles coworkers into lunch tables of three, so the weekly break comes with new company.</p>
+        <span class="status">In the works</span>
+      </li>
+      <li>
+        <h3><span style="white-space:nowrap">End-of-life</span> planning</h3>
+        <p>Put your wishes and important details in order, so the people you love aren't left guessing.</p>
+        <span class="status">In the works</span>
+      </li>
+      <li>
+        <h3>The next one</h3>
+        <p>More ideas are on the workbench. Some of them might even behave.</p>
+        <span class="status">Ideating</span>
+      </li>
     </ul>
   </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="ct">
   <div class="wrap">
-    <h2 id="ct">In a band? Tell us what slows you down.</h2>
+    <h2 id="ct">What part of life should be easier?</h2>
     <a class="mail" href="mailto:hello@livewirelabs.app">hello@livewirelabs.app</a>
     <footer>
       <span>© 2026 LiveWire Labs LLC</span>
